@@ -88,10 +88,19 @@ export const useAuthStore = create((set, get) => ({
       query: {
         userId: authUser._id,
       },
+      withCredentials: true,
+      transports: ['websocket', 'polling'],
+      timeout: 20000,
     });
 
     socket.on("connect_error", (error) => {
       console.error("Socket connection error:", error);
+      // Retry connection after a delay
+      setTimeout(() => {
+        if (!socket.connected) {
+          socket.connect();
+        }
+      }, 5000);
     });
 
     socket.connect();

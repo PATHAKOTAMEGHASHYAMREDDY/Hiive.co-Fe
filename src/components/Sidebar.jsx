@@ -38,8 +38,8 @@ const Sidebar = ({ onClose }) => {
   }, [getUsers, getRooms, getAvailableRooms]);
 
   const filteredUsers = showOnlineOnly
-    ? users.filter((user) => onlineUsers.includes(String(user._id)))
-    : users;
+    ? (users || []).filter((user) => onlineUsers.includes(String(user._id)))
+    : (users || []);
 
   const handleCreateRoom = async (e) => {
     e.preventDefault();
@@ -177,7 +177,7 @@ const Sidebar = ({ onClose }) => {
         {/* Study Rooms Tab Content */}
         {activeTab === "rooms" && (
           <>
-            {rooms.length === 0 ? (
+            {(rooms || []).length === 0 ? (
               <div className="p-4 text-center text-zinc-500">
                 <Hash size={48} className="mx-auto mb-2 opacity-50" />
                 <p className="mb-2">No study rooms yet</p>
@@ -185,7 +185,7 @@ const Sidebar = ({ onClose }) => {
               </div>
             ) : (
               <div className="px-2">
-                {rooms.map((room) => (
+                {(rooms || []).map((room) => (
                   <div
                     key={room._id}
                     onClick={() => {
@@ -245,7 +245,7 @@ const Sidebar = ({ onClose }) => {
               </div>
             </div>
             
-            {availableRooms.length === 0 ? (
+            {(availableRooms || []).length === 0 ? (
               <div className="text-center py-12 text-base-content/60">
                 <div className="bg-base-200 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
                   <Search size={32} className="opacity-50" />
@@ -255,7 +255,7 @@ const Sidebar = ({ onClose }) => {
               </div>
             ) : (
               <div className="space-y-4 max-h-96 overflow-y-auto pr-2">
-                {availableRooms.map((room) => (
+                {(availableRooms || []).map((room) => (
                   <div key={room._id} className="p-5 border-2 border-base-200 rounded-xl hover:border-primary/30 hover:shadow-md transition-all duration-200 bg-white">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
